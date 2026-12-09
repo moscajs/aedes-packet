@@ -4,7 +4,8 @@
 
 /// <reference types="node" />
 
-import { Packet as IPacket } from 'mqtt-packet'
+// mqtt-packet is ESM-only; without this a CJS consumer on module node16 gets TS1479
+import type { Packet as IPacket } from 'mqtt-packet' with { 'resolution-mode': 'import' }
 
 declare namespace aedes {
 
